@@ -57,13 +57,13 @@
     </nav>
   </header>
 
-  <!-- HOME -->
+  
   <div id="home" class="container">
     <h2>Welcome to TravelMate</h2>
     <p>Plan and book your safe journeys with ease 🚆 ✈️ 🚌</p>
   </div>
 
-  <!-- BOOKING PAGE -->
+  
   <div id="booking" class="container" style="display:none;">
     <h2>Book Your Trip</h2>
     <input type="text" id="name" placeholder="Enter Your Name" />
@@ -86,14 +86,14 @@
     <button onclick="bookTrip()">Book Now</button>
   </div>
 
-  <!-- SUMMARY PAGE -->
+  
   <div id="summary" class="container" style="display:none;">
     <h2>Booking Summary</h2>
     <div id="summaryDetails"></div>
     <button onclick="goToPayment()">Proceed to Payment</button>
   </div>
 
-  <!-- PAYMENT PAGE -->
+  
   <div id="payment" class="container" style="display:none;">
     <h2>Payment</h2>
     <p>Choose Payment Option and confirm your booking</p>
@@ -101,31 +101,31 @@
     <button onclick="confirmPayment('Failed')">Fail Payment ❌</button>
   </div>
 
-  <!-- TICKET PAGE -->
+  
   <div id="ticket" class="container" style="display:none;">
     <h2>Your Ticket</h2>
     <div id="ticketDetails"></div>
   </div>
 
-  <!-- MY BOOKINGS -->
+ 
   <div id="myBookings" class="container" style="display:none;">
     <h2>My Bookings</h2>
     <div id="bookingsList">No bookings yet.</div>
   </div>
 
-  <!-- PROFILE -->
+  
   <div id="profile" class="container" style="display:none;">
     <h2>Profile</h2>
     <p><strong>Name:</strong> <span id="profileName">Demo User</span></p>
     <p><strong>Email:</strong> <span id="profileEmail">demo@travelmate.com</span></p>
   </div>
 
-  <!-- Supabase SDK -->
+  
   <script src="https://unpkg.com/@supabase/supabase-js"></script>
   <script>
     const { createClient } = supabase;
-    const SUPABASE_URL = "https://xfpubdyucidxgdfgqzmm.supabase.co"; // replace
-    const SUPABASE_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InhmcHViZHl1Y2lkeGdkZmdxem1tIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NTgyMDIxMTcsImV4cCI6MjA3Mzc3ODExN30.L_1gU6uG1aoURB50GGzxhUS-IRZmW6kG-OapSuCM0pk"; // replace
+    const SUPABASE_URL = "https://xfpubdyucidxgdfgqzmm.supabase.co"; 
+    const SUPABASE_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InhmcHViZHl1Y2lkeGdkZmdxem1tIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NTgyMDIxMTcsImV4cCI6MjA3Mzc3ODExN30.L_1gU6uG1aoURB50GGzxhUS-IRZmW6kG-OapSuCM0pk"; 
     const db = createClient(SUPABASE_URL, SUPABASE_KEY);
 
     function showPage(pageId) {
@@ -134,7 +134,7 @@
       if (pageId === 'myBookings') loadBookings();
     }
 
-    // Fake prediction for safety, distance & duration
+    
     function predictTrip(destination, mode) {
       let safety = (destination.toLowerCase() === "delhi") ? "Risky" : "Safe";
       let distance = Math.floor(Math.random()*500+100) + " km";
@@ -158,10 +158,10 @@
         return;
       }
 
-      // Predict values
+      
       const { safety, distance, duration, cost } = predictTrip(destination, mode);
 
-      // Save temporarily until payment
+      
       window.currentBooking = { name, email, origin, destination, companions, mode, tripdate, payment_method, safety, distance, duration, cost };
 
       document.getElementById("summaryDetails").innerHTML = `
@@ -183,8 +183,8 @@
 
       const booking = { ...window.currentBooking, payment_status: status };
 
-      // Insert into Supabase
-      let { error } = await db.from("trips").insert([booking]);
+      
+      let { error } = await db.from("Travel_mate").insert([booking]);
       if (error) {
         alert("Error saving booking: " + error.message);
         return;
@@ -206,7 +206,7 @@
     }
 
     async function loadBookings() {
-      let { data, error } = await db.from("trips").select("*").order("id", { ascending: false });
+      let { data, error } = await db.from("Travel_mate").select("*").order("id", { ascending: false });
       if (error) {
         document.getElementById('bookingsList').innerText = "Error fetching bookings.";
       } else {
